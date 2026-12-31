@@ -33,9 +33,7 @@
 #include <BH1750.h>
 
 // ================= Configuration & Pin Definitions =================
-#define WIFI_SSID           "Nahi Milega"         // Replace with your 2.4GHz Wi-Fi SSID
-#define WIFI_PASSWORD       "11111111"      // Replace with your Wi-Fi Password
-#define MQTT_BROKER_IP      "10.14.134.203"      // Replace with IP of your MQTT broker / backend
+#include "secrets.h"  // Wi-Fi and broker settings. Copy secrets.example.h to secrets.h first.
 #define MQTT_BROKER_PORT    1883
 #define DEVICE_ID           "user1"              // Device & User ID matching backend and dashboard
 

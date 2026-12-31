@@ -31,3 +31,6 @@ scratch/
 # Data & CSV files
 *.csv
 backend/*.csv
+
+# Wi-Fi and broker settings
+secrets.h

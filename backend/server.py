@@ -68,7 +68,14 @@ try:
     rf_model = joblib.load(MODEL_PATH)
     logger.info("Successfully loaded ML model from %s", MODEL_PATH)
 except Exception as e:
-    logger.error("Failed to load ML model from %s: %s", MODEL_PATH, e)
+    # Without this check the server would quietly score everyone with the simple rules below.
+    if os.environ.get("ALLOW_RULES_FALLBACK") != "1":
+        raise SystemExit(
+            f"Could not load the ML model from {MODEL_PATH}: {e}\n"
+            "Install the pinned versions with: pip install -r requirements.txt\n"
+            "To run on simple rules instead, set ALLOW_RULES_FALLBACK=1."
+        )
+    logger.warning("ML model not loaded (%s). Scoring with simple rules.", e)
     rf_model = None
 
 try:

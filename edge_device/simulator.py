@@ -63,8 +63,9 @@ def main():
     try:
         while True:
             cycle += 1
-            # Every 5th cycle simulate an ergonomic breach (too close or dim room)
-            if cycle % 5 == 0:
+            # Half a minute of strain in every 100 seconds. The server averages three
+            # readings, so a single bad one is never enough to raise its alert.
+            if cycle % 20 >= 14:
                 print(">> [SIMULATED STRAIN EVENT] Distance too close / dim ambient light! <<")
                 raw_distance = random.uniform(16.0, 24.0)
                 raw_lux = random.uniform(18.0, 45.0)

@@ -211,7 +211,7 @@ Uses MediaPipe Face Mesh's 468-point landmarks:
 
 | Component | Status | Files | Lines of Code |
 |---|---|---|---|
-| ESP32 Firmware | ✅ Complete | `edge_device/main.ino` | ~115 lines (C++) |
+| ESP32 Firmware | ✅ Complete | `edge_device/main/main.ino` | ~115 lines (C++) |
 | Edge Simulator | ✅ Complete | `edge_device/simulator.py` | ~55 lines (Python) |
 | Vision Tracker | ✅ Complete | `companion_app/vision_tracker.py` | ~119 lines (Python) |
 | ML Training Pipeline | ✅ Complete | `backend/train_model.py` | ~334 lines (Python) |

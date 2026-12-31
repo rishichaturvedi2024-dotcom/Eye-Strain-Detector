@@ -34,7 +34,7 @@ To prevent broker disconnect conflicts when running physical hardware alongside 
 
 ## 2. Arduino IDE 2.x Libraries to Install
 
-To compile `edge_device/main.ino` for the **ESP32 Dev Module**, only the following libraries are required:
+To compile `edge_device/main/main.ino` for the **ESP32 Dev Module**, only the following libraries are required:
 
 1. **`WiFi`** — Built-in with the official ESP32 Arduino Core (`esp32` by Espressif Systems).
 2. **`Wire`** — Built-in with the official ESP32 Arduino Core.
@@ -238,7 +238,7 @@ Open **[http://localhost:5000](http://localhost:5000)** in your browser:
 ## 7. First Power-Up Checklist & Demonstration Procedure
 
 1. **Install Arduino Libraries**: In Arduino IDE 2.x, verify that `BH1750` (Christopher Laws) and `PubSubClient` (Nick O'Leary) are installed.
-2. **Configure Constants**: In `edge_device/main.ino`, set `#define WIFI_SSID`, `#define WIFI_PASSWORD`, and `#define MQTT_BROKER_IP` (your development computer's local IP on the same Wi-Fi network).
+2. **Configure Constants**: Copy `edge_device/main/secrets.example.h` to `secrets.h` in the same folder and set `WIFI_SSID`, `WIFI_PASSWORD` and `MQTT_BROKER_IP` (your development computer's local IP on the same Wi-Fi network).
 3. **Select Board and Upload**: Select **Tools > Board > ESP32 Arduino > ESP32 Dev Module**, choose the correct COM port, and click **Upload**.
 4. **Power-On Self Test**: Upon boot, the active buzzer will emit a 100 ms confirmation chirp.
 5. **Open Serial Monitor**: Set baud rate to **115200**. Confirm structured logs:
@@ -266,5 +266,5 @@ Open **[http://localhost:5000](http://localhost:5000)** in your browser:
 | Member | Role | Core Modules & Key Deliverables |
 | :--- | :--- | :--- |
 | **Rishi** *(Team Lead)* | **System Architect & ML/Backend Engineer** | End-to-end architecture design, central backend server (`backend/server.py`), 9D feature fusion, adaptive EWMA baseline tracking, ML model training & zero-leakage GroupShuffleSplit validation (`backend/train_model.py`), receptivity-gated alert dispatching, database schema (`backend/database.py`), broker orchestration (`mosquitto.conf`, `start_all.bat`). |
-| **Aditya** | **Embedded Systems & IoT Hardware Engineer** | ESP32 circuit design & wiring, 1kΩ/2kΩ voltage divider protection for 5V echo, C++ firmware (`edge_device/main.ino`), HC-SR04 & BH1750 driver integration, autonomous offline threshold fail-safe, hardware-in-the-loop simulator (`edge_device/simulator.py`). |
+| **Aditya** | **Embedded Systems & IoT Hardware Engineer** | ESP32 circuit design & wiring, 1kΩ/2kΩ voltage divider protection for 5V echo, C++ firmware (`edge_device/main/main.ino`), HC-SR04 & BH1750 driver integration, autonomous offline threshold fail-safe, hardware-in-the-loop simulator (`edge_device/simulator.py`). |
 | **Tiya** | **Computer Vision & UI/UX Dashboard Engineer** | MediaPipe FaceLandmarker companion vision tracker (`companion_app/vision_tracker.py`), Eye Aspect Ratio (EAR) blink and incomplete blink detection, gaze & posture estimation, privacy-preserving edge processing, Flask web dashboard & REST API (`dashboard/app.py`), student & supervisor cohort interfaces. |
